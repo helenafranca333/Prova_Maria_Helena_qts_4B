@@ -4,13 +4,17 @@ VALOR_DIARIA_GRAVE = 3.00
 TAXA_FIXA_GRAVE = 5.00
 
 def calcular_multa_atraso(dias_atraso: int, perfil_leitor: str = "aluno") -> float:
+    multa_base = dias_atraso * 3.5
+    perfil = perfil_leitor.strip().lower()
 
-    if dias_atraso <= 0:
-        return 0.0
-
-    if dias_atraso <= LIMITE_ATRASO_LEVE:
-        valor = dias_atraso * VALOR_DIARIA_LEVE
+    if perfil == "professor":
+        multa = multa_base * 0.5
+    elif perfil == "funcionario":
+        multa = multa_base * 0.8 
     else:
-        valor = (dias_atraso * VALOR_DIARIA_GRAVE) + TAXA_FIXA_GRAVE
+        multa = multa_base
 
-    return round(valor, 2)
+    if multa > 60.0:
+        multa = 60.0
+
+    return multa
