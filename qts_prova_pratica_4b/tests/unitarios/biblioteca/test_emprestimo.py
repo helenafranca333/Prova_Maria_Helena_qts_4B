@@ -23,6 +23,12 @@ def test_atraso_prolongado_8_dias():
 def test_atraso_prolongado_10_dias():
     assert calcular_multa_atraso(10) == 35.0
 
+def test_desconto_professor():
+    assert calcular_multa(dias_atraso=4, perfil_leitor="professor") == 3.0
+    assert calcular_multa(dias_atraso=10, perfil_leitor="PROFESSOR ") == 17.5
 
+def test_desconto_funcionario():
+    assert calcular_multa(dias_atraso=10, perfil_leitor="funcionario") == 28.0
 
-    
+def test_teto_maximo_multa():
+    assert calcular_multa(dias_atraso=25, perfil_leitor="aluno") == 60.0
